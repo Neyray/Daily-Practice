@@ -1,6 +1,37 @@
-// LeetCode 110：平衡二叉树
-// 题目链接：https://leetcode.cn/problems/balanced-binary-tree/
-// 难度：简单
-// 训练主题：二叉树与二叉搜索树
-// 思考方向：计算高度时返回不平衡哨兵，避免反复求子树高度。
-// TODO: 独立实现本题，并记录时间复杂度、空间复杂度及关键边界用例。
+// 平衡二叉树
+#include <iostream>
+#include <vector>
+#include <functional>
+#include <queue>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode() : val(0), left(nullptr), right(nullptr) {}
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+    TreeNode(int x, TreeNode* left, TreeNode* right)
+        : val(x), left(left), right(right) {}
+};
+
+bool isBalanced(TreeNode* root) {
+    function<int(TreeNode*)> getHeight = [&](TreeNode* node) {
+        if(node == nullptr) return 0;
+
+        int left = getHeight(node->left);
+        int right = getHeight(node->right);
+
+        // 左右子树存在不平衡
+        if(left == -1 || right == -1) return -1;
+
+        // 当前节点不平衡
+        if(abs(left - right) > 1) return -1;
+
+        // 返回当前子树高度
+        return 1 + max(left, right);
+    };
+
+    return getHeight(root) != -1;
+}

@@ -1,6 +1,33 @@
-// LeetCode 112：路径总和
-// 题目链接：https://leetcode.cn/problems/path-sum/
-// 难度：简单
-// 训练主题：二叉树与二叉搜索树
-// 思考方向：下传剩余目标和，只有叶子节点才能判断整条路径。
-// TODO: 独立实现本题，并记录时间复杂度、空间复杂度及关键边界用例。
+// 路径总和
+#include <iostream>
+#include <vector>
+#include <functional>
+#include <queue>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode() : val(0), left(nullptr), right(nullptr) {}
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+    TreeNode(int x, TreeNode* left, TreeNode* right)
+        : val(x), left(left), right(right) {}
+};
+
+bool hasPathSum(TreeNode* root, int targetSum) {
+    if(root == nullptr) return false;
+
+    // 当前节点的值从目标和中减去
+    targetSum -= root->val;
+
+    // 到达叶子节点，判断路径和
+    if(root->left == nullptr && root->right == nullptr) {
+        return targetSum == 0;
+    }
+
+    // 左右子树只要有一条符合要求即可
+    return hasPathSum(root->left, targetSum) ||
+           hasPathSum(root->right, targetSum);
+}

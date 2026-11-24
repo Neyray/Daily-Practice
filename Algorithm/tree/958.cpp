@@ -1,7 +1,42 @@
-// LeetCode 958：二叉树的完全性检验
-// 题目链接：https://leetcode.cn/problems/check-completeness-of-a-binary-tree/
-// 难度：中等
-// 训练主题：二叉树与二叉搜索树
-// 课程源码：../../data-structureA/chapter6/homework1/project2.cpp
-// 思考方向：层序遍历时保留空孩子的位置。一旦见到空位置，随后再遇到非空节点就不满足完全性。
-// TODO: 独立实现本题，并记录时间复杂度、空间复杂度及关键边界用例。
+// 二叉树的完全性检验
+#include <iostream>
+#include <vector>
+#include <functional>
+#include <queue>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode() : val(0), left(nullptr), right(nullptr) {}
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+    TreeNode(int x, TreeNode* left, TreeNode* right)
+        : val(x), left(left), right(right) {}
+};
+
+bool isCompleteTree(TreeNode* root) {
+    queue<TreeNode*> q;
+    q.push(root);
+
+    bool flag = false;
+
+    while(!q.empty()) {
+        TreeNode* node = q.front();
+        q.pop();
+
+        if(node == nullptr) {
+            flag = true;
+            continue;
+        }
+
+        // 出现空节点后又出现非空节点
+        if(flag) return false;
+
+        q.push(node->left);
+        q.push(node->right);
+    }
+
+    return true;
+}

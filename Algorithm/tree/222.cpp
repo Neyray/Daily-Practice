@@ -1,7 +1,44 @@
-// LeetCode 222：完全二叉树的节点个数
-// 题目链接：https://leetcode.cn/problems/count-complete-tree-nodes/
-// 难度：中等
-// 训练主题：二叉树与二叉搜索树
-// 课程源码：../../data-structureA/daily-practice2/project07.cpp
-// 思考方向：课程练习统计任意二叉树的节点。力扣限定完全二叉树，利用满子树的高度直接算出其节点数，以达到优于线性遍历的时间复杂度。
-// TODO: 独立实现本题，并记录时间复杂度、空间复杂度及关键边界用例。
+// 完全二叉树的节点个数
+#include <iostream>
+#include <vector>
+#include <functional>
+#include <queue>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode() : val(0), left(nullptr), right(nullptr) {}
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+    TreeNode(int x, TreeNode* left, TreeNode* right)
+        : val(x), left(left), right(right) {}
+};
+
+int countNodes(TreeNode* root) {
+    if(root == nullptr) return 0;
+
+    int left = 0, right = 0;
+
+    TreeNode* p = root;
+    while(p != nullptr) {
+        left++;
+        p = p->left;
+    }
+
+    p = root;
+    while(p != nullptr) {
+        right++;
+        p = p->right;
+    }
+
+    // 左右高度相同，说明当前子树是满二叉树
+    if(left == right) {
+        return (1 << left) - 1;
+    }
+
+    // 否则递归计算左右子树节点数量
+    return 1 + countNodes(root->left)
+             + countNodes(root->right);
+}

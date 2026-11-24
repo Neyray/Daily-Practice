@@ -1,6 +1,38 @@
-// LeetCode 543：二叉树的直径
-// 题目链接：https://leetcode.cn/problems/diameter-of-binary-tree/
-// 难度：简单
-// 训练主题：二叉树与二叉搜索树
-// 思考方向：递归返回高度，同时用左右高度之和更新全局直径。
-// TODO: 独立实现本题，并记录时间复杂度、空间复杂度及关键边界用例。
+// 二叉树的直径
+#include <iostream>
+#include <vector>
+#include <functional>
+#include <queue>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode() : val(0), left(nullptr), right(nullptr) {}
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+    TreeNode(int x, TreeNode* left, TreeNode* right)
+        : val(x), left(left), right(right) {}
+};
+
+int diameterOfBinaryTree(TreeNode* root) {
+    int ans = 0;
+
+    function<int(TreeNode*)> getHeight = [&](TreeNode* node) {
+        if(node == nullptr) return 0;
+
+        int left = getHeight(node->left);
+        int right = getHeight(node->right);
+
+        // 更新经过当前节点的最长路径
+        ans = max(ans, left + right);
+
+        // 返回当前子树高度
+        return 1 + max(left, right);
+    };
+
+    getHeight(root);
+
+    return ans;
+}
